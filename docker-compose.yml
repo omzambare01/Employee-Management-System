@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mysql:8
+    container_name: ems-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: EMS1
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: .
+    container_name: ems-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./employeeemanagementsystem
+    container_name: ems-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
